@@ -1,0 +1,50 @@
+{
+  "service_name": "ecommerce-analytics-cqrs",
+  "version": "1.0.0",
+  "description": "High-performance e-commerce analytics system using CQRS and event-driven architecture",
+  "author": "vivekkolla",
+  "services": {
+    "command": {
+      "port": 8080,
+      "health_endpoint": "/health",
+      "base_path": "/api"
+    },
+    "query": {
+      "port": 8081,
+      "health_endpoint": "/health",
+      "base_path": "/api/analytics"
+    }
+  },
+  "endpoints": {
+    "command": [
+      { "method": "POST", "path": "/api/products",              "description": "Create a product" },
+      { "method": "GET",  "path": "/api/products",              "description": "List all products" },
+      { "method": "GET",  "path": "/api/products/:id",          "description": "Get product by ID" },
+      { "method": "PUT",  "path": "/api/products/:id/price",    "description": "Update product price" },
+      { "method": "PUT",  "path": "/api/products/:id/stock",    "description": "Update product stock" },
+      { "method": "POST", "path": "/api/orders",                "description": "Place an order" },
+      { "method": "GET",  "path": "/api/orders",                "description": "List recent orders" },
+      { "method": "GET",  "path": "/api/orders/:id",            "description": "Get order by ID" },
+      { "method": "PUT",  "path": "/api/orders/:id/status",     "description": "Update order status" },
+      { "method": "POST", "path": "/api/customers",             "description": "Register a customer" },
+      { "method": "GET",  "path": "/api/customers",             "description": "List customers" }
+    ],
+    "query": [
+      { "method": "GET", "path": "/api/analytics/sales",        "description": "Top products by revenue (read-view-sales)" },
+      { "method": "GET", "path": "/api/analytics/categories",   "description": "Category performance (read-view-category)" },
+      { "method": "GET", "path": "/api/analytics/customers",    "description": "Customer LTV rankings (read-view-customer)" },
+      { "method": "GET", "path": "/api/analytics/hourly",       "description": "Hourly sales aggregation (read-view-hourly)" },
+      { "method": "GET", "path": "/api/analytics/products",     "description": "Product catalog snapshot" },
+      { "method": "GET", "path": "/api/analytics/sync-status",  "description": "Eventual consistency lag observation" },
+      { "method": "GET", "path": "/api/analytics/summary",      "description": "High-level KPI dashboard" }
+    ]
+  },
+  "infrastructure": {
+    "message_broker": "RabbitMQ",
+    "broker_ui": "http://localhost:15672",
+    "write_db": "PostgreSQL (port 5432)",
+    "read_db": "PostgreSQL (port 5433)",
+    "pattern": "CQRS + Transactional Outbox + Event-Driven Architecture"
+  },
+  "run": "docker-compose up --build"
+}

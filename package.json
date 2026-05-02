@@ -1,0 +1,11 @@
+{
+  "jest": {
+    "testEnvironment": "node",
+    "testPathPattern": "tests/",
+    "moduleNameMapper": {
+      "^../command-service/(.*)$": "<rootDir>/command-service/$1",
+      "^../consumer-service/(.*)$": "<rootDir>/consumer-service/$1",
+      "^../query-service/(.*)$": "<rootDir>/query-service/$1"
+    }
+  }
+}

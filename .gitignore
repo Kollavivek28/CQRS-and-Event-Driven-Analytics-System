@@ -1,0 +1,106 @@
+# ===========================
+# Node.js
+# ===========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp
+.pnp.js
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ===========================
+# Environment & Secrets
+# ===========================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+# Keep .env.example — it documents required variables
+
+# ===========================
+# Build & Dist Output
+# ===========================
+dist/
+build/
+out/
+.cache/
+*.tsbuildinfo
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+*.log.*
+
+# ===========================
+# Testing & Coverage
+# ===========================
+coverage/
+.nyc_output/
+test-results/
+*.lcov
+
+# ===========================
+# Docker
+# ===========================
+# Ignore local Docker override files
+docker-compose.override.yml
+docker-compose.local.yml
+
+# ===========================
+# Database / Persistence
+# ===========================
+# Local DB data volumes (if mounted to host)
+data/
+postgres-data/
+mongo-data/
+redis-data/
+
+# ===========================
+# OS & Editor Artifacts
+# ===========================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains / IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# ===========================
+# Miscellaneous
+# ===========================
+.tmp/
+tmp/
+.temp/
+*.bak
+*.orig
